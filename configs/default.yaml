@@ -1,0 +1,13 @@
+# Your settings. Every value can also be given on the command line (see: uv run llm-cost --help).
+baseline: data/baseline.yaml
+
+# Electricity price in $ per kWh. EXAMPLE VALUE — replace it with the rate on your own bill
+# (PG&E / Ava / your utility; time-of-use plans differ by hour). `llm-cost sensitivity` shows a range.
+price_per_kwh: 0.40
+
+# The baseline measures GPU power only. Add the rest of the laptop (CPU, RAM, screen, fans)
+# if you measured it at the wall; 0 means "GPU-only" and the README says so.
+overhead_w: 0
+
+# Default run for estimate / breakeven: the sustained Performance soak (quote sustained, not burst).
+default_run: perf-soak

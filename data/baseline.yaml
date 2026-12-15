@@ -1,0 +1,49 @@
+# Measured on Dec 14, 2026 — P0 runbook, Step 11 (11.6 burst runs, 11.7 30-minute soaks).
+# Machine: Lenovo Legion 9i Gen 10 · RTX 5090 Laptop 24 GB · Windows 11 Pro + WSL2 Ubuntu 24.04
+# Driver 621.24 · CUDA 13.5 · vLLM v0.35.0 · Qwen2.5-7B-Instruct BF16
+# Load: vllm bench serve, random 512 input / 256 output tokens, 16 requests at a time.
+# tok_s = OUTPUT tokens per second across all users. gpu_w = GPU board power from nvidia-smi (not wall power).
+hardware: "Legion 9i Gen 10 · RTX 5090 Laptop 24 GB · WSL2"
+software: "Driver 621.24 · CUDA 13.5 · vLLM v0.35.0"
+model: "Qwen2.5-7B-Instruct BF16"
+workload: "512 in / 256 out tokens, 16 concurrent"
+runs:
+  - id: perf-soak
+    label: "Performance · 35-min soak"
+    mode: "Performance (175 W cap)"
+    kind: sustained
+    tok_s: 596
+    gpu_w: 139
+    gpu_c_peak: 76
+    minutes: 35
+    requests: 5000
+  - id: custom-soak
+    label: "Custom · 47-min soak"
+    mode: "Custom (94 W cap)"
+    kind: sustained
+    tok_s: 449
+    gpu_w: 90
+    gpu_c_peak: 63
+    minutes: 47
+    requests: 5000
+  - id: perf-burst
+    label: "Performance · burst"
+    mode: "Performance (175 W cap)"
+    kind: burst
+    tok_s: 715
+    gpu_w: 132        # 123–139 W under load; 132 W is what the runbook's 5.4 tok/s per W implies
+    gpu_c_peak: 61
+  - id: custom-burst
+    label: "Custom · burst"
+    mode: "Custom (94 W cap)"
+    kind: burst
+    tok_s: 552
+    gpu_w: 92
+    gpu_c_peak: 59
+  - id: balance-burst
+    label: "Balance · burst"
+    mode: "Balance (110 W cap)"
+    kind: burst
+    tok_s: 534
+    gpu_w: 109
+    gpu_c_peak: 63
